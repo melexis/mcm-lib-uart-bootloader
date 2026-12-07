@@ -54,17 +54,17 @@ typedef enum uartbtl_err_e {
     /* bootloader app error codes */
     UART_BTL_FAIL_INTERNAL = -256,             /**< internal error */
     UART_BTL_FAIL_UNKNOWN_VERSION = -257,      /**< not supported bootloader protocol version */
-    UART_BTL_FAIL_RX_TIMEOUT = -258,           /**< timeout occured during receiving */
+    UART_BTL_FAIL_RX_TIMEOUT = -258,           /**< timeout occurred during receiving */
     UART_BTL_FAIL_INVALID_RESP_CMD = -512,     /**< chip returned an unexpected command */
-    UART_BTL_FAIL_INVALID_RESP_LEN = -513,     /**< chip returned an unexpected pl length */
+    UART_BTL_FAIL_INVALID_RESP_LEN = -513,     /**< chip returned an unexpected payload length */
     UART_BTL_FAIL_INVALID_HEX_FILE = -514,     /**< hex file could not be read */
     UART_BTL_FAIL_MISSING_DATA = -515,         /**< no data for the memory in the hex file */
     UART_BTL_FAIL_DATA_NOT_ALIGNED = -516,     /**< data in hex file is not page aligned */
     UART_BTL_FAIL_VERIFY_FAILED = -517,        /**< verification failed */
     UART_BTL_FAIL_CHIP_NOT_SUPPORTED = -519,   /**< connected chip is not supported */
-    UART_BTL_FAIL_HEX_NOT_COMPATIBLE = -520,   /**< hex file is not compatible with connected chip */
+    UART_BTL_FAIL_HEX_NOT_COMPATIBLE = -520,   /**< hex file is not compatible with the connected chip */
     UART_BTL_FAIL_VSUP_LOW = -521,             /**< supply voltage too low */
-    UART_BTL_FAIL_CHIP_POWERED = -522,         /**< chip is still powered and can not be reset */
+    UART_BTL_FAIL_CHIP_POWERED = -522,         /**< chip is still powered and cannot be reset */
     UART_BTL_FAIL_ACTION_NOT_SUPPORTED = -523, /**< action is not supported for the connected chip */
 } uartbtl_err_t;                               /**< UART bootloader error code type */
 

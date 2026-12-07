@@ -55,17 +55,17 @@ static const struct {
     /* bootloader app error codes */
     {UART_BTL_FAIL_INTERNAL, "internal error"},
     {UART_BTL_FAIL_UNKNOWN_VERSION, "not supported bootloader protocol version"},
-    {UART_BTL_FAIL_RX_TIMEOUT, "timeout occured during receiving"},
+    {UART_BTL_FAIL_RX_TIMEOUT, "timeout occurred during receiving"},
     {UART_BTL_FAIL_INVALID_RESP_CMD, "chip returned an unexpected command"},
-    {UART_BTL_FAIL_INVALID_RESP_LEN, "chip returned an unexpected pl length"},
+    {UART_BTL_FAIL_INVALID_RESP_LEN, "chip returned an unexpected payload length"},
     {UART_BTL_FAIL_INVALID_HEX_FILE, "hex file could not be read"},
     {UART_BTL_FAIL_MISSING_DATA, "no data for the memory in the hex file"},
     {UART_BTL_FAIL_DATA_NOT_ALIGNED, "data in hex file is not page aligned"},
     {UART_BTL_FAIL_VERIFY_FAILED, "verification failed"},
     {UART_BTL_FAIL_CHIP_NOT_SUPPORTED, "connected chip is not supported"},
-    {UART_BTL_FAIL_HEX_NOT_COMPATIBLE, "hex file is not compatible with connected chip"},
+    {UART_BTL_FAIL_HEX_NOT_COMPATIBLE, "hex file is not compatible with the connected chip"},
     {UART_BTL_FAIL_VSUP_LOW, "supply voltage too low"},
-    {UART_BTL_FAIL_CHIP_POWERED, "chip is still powered and can not be reset"},
+    {UART_BTL_FAIL_CHIP_POWERED, "chip is still powered and cannot be reset"},
     {UART_BTL_FAIL_ACTION_NOT_SUPPORTED, "action is not supported for the connected chip"},
 };
 

@@ -727,16 +727,16 @@ uartbtl_err_t uartbtl_readChipInfo(bool manpow,
             uartstat = UART_BTL_FAIL_VSUP_LOW;
         }
 
-        /* wait for chip voltage to decrease */
+        /* wait for chip voltage to decrease below 650 mV so the chip RSTAT bit resets */
         int32_t vchip;
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 40; i++) {
             vchip = uartbtl_getVChip();
-            if (vchip < 4500) {
+            if (vchip < 650) {
                 break;
             }
             vTaskDelay(50 / portTICK_PERIOD_MS);
         }
-        if (vchip > 4500) {
+        if (vchip > 2000) {
             ESP_LOGE(TAG, "Vchip level is too high %i mV, chip not properly reset", (int)vchip);
             uartstat = UART_BTL_FAIL_CHIP_POWERED;
         }
@@ -785,16 +785,16 @@ uartbtl_err_t uartbtl_doAction(bool manpow,
                 uartstat = UART_BTL_FAIL_VSUP_LOW;
             }
 
-            /* wait for chip voltage to decrease */
+            /* wait for chip voltage to decrease below 650 mV so the chip RSTAT bit resets */
             int32_t vchip;
-            for (int i = 0; i < 10; i++) {
+            for (int i = 0; i < 40; i++) {
                 vchip = uartbtl_getVChip();
-                if (vchip < 4500) {
+                if (vchip < 650) {
                     break;
                 }
                 vTaskDelay(50 / portTICK_PERIOD_MS);
             }
-            if (vchip > 4500) {
+            if (vchip > 2000) {
                 ESP_LOGE(TAG, "Vchip level is too high %i mV, chip not properly reset", (int)vchip);
                 uartstat = UART_BTL_FAIL_CHIP_POWERED;
             }
